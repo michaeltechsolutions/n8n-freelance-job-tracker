@@ -1,0 +1,301 @@
+{
+  "name": "Multi-Platform Freelance Job Tracker",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "83699515-9f17-4ffd-82e1-82b4bea0e3cd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3a206662-454a-4448-82f7-df0d55a09037",
+              "name": "Job ID",
+              "value": "JOB-002",
+              "type": "string"
+            },
+            {
+              "id": "2f9241fe-652d-4cf0-a81c-7eb2cca1ebd8",
+              "name": "Platform",
+              "value": "LinkedIn",
+              "type": "string"
+            },
+            {
+              "id": "4dc0459c-a263-44cf-874a-fcb7cb2a0ae3",
+              "name": "Job Title",
+              "value": "Shopify website Redesign",
+              "type": "string"
+            },
+            {
+              "id": "ea144a17-3edc-4b02-9407-b7880a2325d3",
+              "name": "Client/ Company",
+              "value": "Demo Fashion Store",
+              "type": "string"
+            },
+            {
+              "id": "bda64d0c-83cb-4e11-9087-ed56a5ef9e22",
+              "name": "Service Category",
+              "value": "Shopify Development",
+              "type": "string"
+            },
+            {
+              "id": "b2a5b511-01b4-4a9d-af23-b5f027a9ab1c",
+              "name": "Budget",
+              "value": 500,
+              "type": "number"
+            },
+            {
+              "id": "e777f6fb-1506-4d6f-9d46-993ff178b002",
+              "name": "Job URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "8596f4f0-0cb1-4263-a8b4-f0f7b209cfb9",
+              "name": "Date Found",
+              "value": "2026-11-12",
+              "type": "string"
+            },
+            {
+              "id": "02feb99f-48a8-4aec-91a8-6d22f011d745",
+              "name": "Status",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "f38f1e75-0651-439c-88d3-b96cad1ef8bf",
+              "name": "Priority",
+              "value": "High",
+              "type": "string"
+            },
+            {
+              "id": "cd19701f-7624-4fd8-9f6b-24219ddea9ba",
+              "name": "Notes",
+              "value": "Sample LinkedIn job for portfolio testing (not a live listing).",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "985923e8-fd0f-4112-9781-d220771ea338",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Freelance Job Opportunities",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job ID": "={{ $json['Job ID'] }}",
+            "Platform": "={{ $json.Platform }}",
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Client / Company": "={{ $json['Client/ Company'] }}",
+            "Service Category": "={{ $json['Service Category'] }}",
+            "Budget": "={{ $json.Budget }}",
+            "Job URL": "={{ $json['Job URL'] }}",
+            "Date Found": "={{ $json['Date Found'] }}",
+            "Status": "={{ $json.Status }}",
+            "Priority": "={{ $json.Priority }}",
+            "Notes": "={{ $json.Notes }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Client / Company",
+              "displayName": "Client / Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Category",
+              "displayName": "Service Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job URL",
+              "displayName": "Job URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Found",
+              "displayName": "Date Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3cddc1ee-874a-4824-b470-41d22930ab01",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.invalid",
+        "subject": "New Freelance Job Opportunity Alert",
+        "emailType": "text",
+        "message": "={{ 'NEW FREELANCE JOB OPPORTUNITY\\n\\n' +\n'Job ID: ' + $json['Job ID'] + '\\n' +\n'Platform: ' + $json['Platform'] + '\\n' +\n'Job Title: ' + $json['Job Title'] + '\\n' +\n'Client / Company: ' + $json['Client / Company'] + '\\n' +\n'Service Category: ' + $json['Service Category'] + '\\n' +\n'Budget: $' + $json['Budget'] + '\\n' +\n'Job URL: ' + ($json['Job URL'] || 'Not available') + '\\n' +\n'Date Found: ' + $json['Date Found'] + '\\n' +\n'Status: ' + $json['Status'] + '\\n' +\n'Priority: ' + $json['Priority'] + '\\n' +\n'Notes: ' + $json['Notes'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "3f1b71c1-aa0b-4864-80ea-484337d9d9f6",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
